@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web サイトのセキュリティ確認 報告書</title>
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:1rem;
+line-height:1.6;color:#1a1a1a;background:#fff;max-width:960px;margin:auto}
+h1{font-size:1.4rem}h2{font-size:1.15rem;border-bottom:2px solid #ccc;margin-top:2rem}h3{font-size:1rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto}
+th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f2f2f2}
+.ng{color:#a40000;font-weight:bold}.ok{color:#1b5e20}.unknown{color:#5a4a00}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:.5rem .8rem}
+.verdict{font-size:1.2rem;font-weight:bold}pre,code{white-space:pre-wrap;word-break:break-all;font-size:.8rem}
+dl dt{font-weight:bold}dl dd{margin:0 0 .5rem 1rem}
+@media (max-width:600px){body{padding:.5rem}table{font-size:.8rem}}
+dd,td,li,p{overflow-wrap:anywhere}
+</style></head><body>
+<h1>Web サイトのセキュリティ確認 報告書</h1>
+<table><tbody>
+<tr><th>対象</th><td>https://example.test/</td></tr>
+<tr><th>日時</th><td>2026-11-29T05:51:12+00:00</td></tr>
+<tr><th>確認の種類</th><td>受け身</td></tr>
+<tr><th>総合判定</th><td class="verdict">要対策</td></tr>
+</tbody></table>
+<p>要対策の項目がある（健康診断仕様の考え方: 要対策が 1 つでもあれば要対策）</p>
+<p class="note">この診断は安全宣言ではない。道具が確かめた範囲で観測したことだけを書いている。「検出なし」「確認できず」は問題がないことを意味しない。</p>
+<h2>IPA の項目（ウェブ健康診断仕様 (A)〜(M)・安全なウェブサイトの作り方）</h2>
+<table><thead><tr><th>項目</th><th>判定</th><th>重さ</th><th>IPA</th><th>OWASP</th><th>確かめた道具</th></tr></thead><tbody>
+<tr><td>SQL インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(A) / 作り方1.1</td><td>A05:2025</td><td>zap-passive</td></tr>
+<tr><td>クロスサイト・スクリプティング</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(B) / 作り方1.5</td><td>A05:2025</td><td>zap-passive</td></tr>
+<tr><td>CSRF（クロスサイト・リクエスト・フォージェリ）</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(C) / 作り方1.6</td><td>A01:2025</td><td>zap-passive</td></tr>
+<tr><td>OS コマンド・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(D) / 作り方1.2</td><td>A05:2025</td><td>zap-passive</td></tr>
+<tr><td>ディレクトリ・リスティング</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(E)</td><td>A02:2025</td><td>zap-passive</td></tr>
+<tr><td>メールヘッダ・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(F) / 作り方1.8</td><td>A05:2025</td><td>-</td></tr>
+<tr><td>パス名パラメータの未チェック／ディレクトリ・トラバーサル</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(G) / 作り方1.3</td><td>A01:2025</td><td>zap-passive</td></tr>
+<tr><td>意図しないリダイレクト</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(H)</td><td>A01:2025</td><td>zap-passive</td></tr>
+<tr><td>HTTP ヘッダ・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(I) / 作り方1.7</td><td>A05:2025</td><td>zap-passive</td></tr>
+<tr><td>認証</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(J)</td><td>A07:2025</td><td>zap-passive</td></tr>
+<tr><td>セッション管理の不備</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(K) / 作り方1.4</td><td>A07:2025</td><td>zap-passive</td></tr>
+<tr><td>認可制御の不備、欠落</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(L) / 作り方1.11</td><td>A01:2025</td><td>-</td></tr>
+<tr><td>クローラへの耐性</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(M)</td><td>A06:2025</td><td>-</td></tr>
+<tr><td>クリックジャッキング</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>作り方1.9</td><td>A02:2025</td><td>wsc passive</td></tr>
+<tr><td>バッファオーバーフロー（本ツールでは検出しない。報告書では「確認できず」）</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>作り方1.10</td><td>A05:2025</td><td>-</td></tr>
+<tr><td>X-Frame-Options / CSP frame-ancestors</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>作り方1.9</td><td>A02:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>Cookie の Secure 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>作り方1.4</td><td>A04:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>Cookie の HttpOnly 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>作り方1.5（保険的対策）</td><td>A02:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>ディレクトリ一覧の表示（受け身の確認）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>健康診断(E)</td><td>A02:2025</td><td>wsc passive</td></tr>
+</tbody></table>
+<h2>補う基準（OWASP・Mozilla）</h2>
+<table><thead><tr><th>項目</th><th>判定</th><th>重さ</th><th>IPA</th><th>OWASP</th><th>確かめた道具</th></tr></thead><tbody>
+<tr><td>TLS の版（TLS 1.2 未満を受け付けない）</td><td class="ng">要対策</td><td>中</td><td>-</td><td>A04:2025</td><td>wsc passive</td></tr>
+<tr><td>サーバ証明書の有効期限（残り日数）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive</td></tr>
+<tr><td>HTTP から HTTPS への転送</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive</td></tr>
+<tr><td>Strict-Transport-Security（HSTS）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>Content-Security-Policy</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>X-Content-Type-Options: nosniff</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>Referrer-Policy</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive</td></tr>
+<tr><td>Cookie の SameSite 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>-</td><td>A01:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>バージョン表示（Server・X-Powered-By など）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive, zap-passive</td></tr>
+<tr><td>robots.txt の内容（参考情報）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive</td></tr>
+<tr><td>その他（ZAP の警告のうち上の項目に対応しないもの）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>zap-passive</td></tr>
+</tbody></table>
+<h2>配信側の設定（アプリの外）</h2>
+<p class="note">配信側（CDN など）が足したページや、配信側の設定で決まる項目。アプリの判定とは分けて書く。警告は捨てず、根拠ごと載せている。</p>
+<table><thead><tr><th>項目</th><th>判定</th><th>重さ</th><th>直す場所</th><th>根拠</th></tr></thead><tbody>
+<tr><td>配信側（Cloudflare）が足したページの警告</td><td class="ng">要対策</td><td>中</td><td>配信側の設定で直す（アプリの項目の判定には使っていない）</td><td>zap-passive: ZAP 10038 Content Security Policy (CSP) Header Not Set（medium・1 件）。出た URL はすべて配信側（Cloudflare）のパス /cdn-cgi/。アプリの項目の判定には使わない<br>zap-passive: method=GET uri=https://example.test/cdn-cgi/l/email-protection edge=Cloudflare<br>zap-passive: ZAP 10035 Strict-Transport-Security Header Not Set（low・4 件）。出た URL はすべて配信側（Cloudflare）のパス /cdn-cgi/。アプリの項目の判定には使わない<br>zap-passive: method=GET uri=https://example.test/cdn-cgi/l/email-protection edge=Cloudflare<br>zap-passive: method=GET uri=https://example.test/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js edge=Cloudflare<br>zap-passive: method=GET uri=https://example.test/cdn-cgi/styles/cf.errors.css edge=Cloudflare<br>zap-passive: ZAP 10021 X-Content-Type-Options Header Missing（low・2 件）。出た URL はすべて配信側（Cloudflare）のパス /cdn-cgi/。アプリの項目の判定には使わない<br>zap-passive: method=GET uri=https://example.test/cdn-cgi/styles/cf.errors.css param=x-content-type-options edge=Cloudflare<br>zap-passive: method=GET uri=https://example.test/cdn-cgi/styles/cf.errors.ie.css param=x-content-type-options edge=Cloudflare</td></tr>
+<tr><td>TLS の版（TLS 1.2 未満を受け付けない）</td><td class="ng">要対策</td><td>中</td><td>配信側の設定で直す（対象は Cloudflare 経由。TLS の版は入口の Cloudflare が決める。判定は要対策のまま）</td><td>wsc passive: TLS 1.1 以下で接続できた（TLSv1.1）</td></tr>
+</tbody></table>
+<h2>要対策の項目の詳しい説明</h2>
+<h3>TLS の版（TLS 1.2 未満を受け付けない）（中）</h3><dl>
+<dt>理由</dt><dd>古い TLS の版（1.2 未満）を受け付けている。</dd>
+<dt>影響</dt><dd>通信の盗聴・改ざんに弱くなる。</dd>
+<dt>対策の方向</dt><dd>TLS 1.2 と 1.3 だけを有効にする。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>TLS 1.1 以下で接続できた（TLSv1.1）</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>補う基準: Mozilla Server Side TLS（intermediate）</dd><dt>出典</dt><dd><ul>
+<li>Mozilla Server Side TLS guidelines 6.0 https://example.test/guidelines/latest.json （2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>配信側（Cloudflare）が足したページの警告（中）</h3><dl>
+<dt>理由</dt><dd>Cloudflare の入口が足したページ（/cdn-cgi/ の下。メールの保護・エラーページ等）に ZAP が警告を出した。アプリの応答ではない。</dd>
+<dt>影響</dt><dd>警告ごとに異なる（根拠の ZAP の警告を参照）。アプリのページの判定には使っていない。</dd>
+<dt>対策の方向</dt><dd>アプリの外（配信側）の設定で直す。例: Cloudflare の Transform Rules で応答ヘッダーを足す、使わない機能（Email Address Obfuscation など）を止める。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>zap-passive</code>: <code>ZAP 10038 Content Security Policy (CSP) Header Not Set（medium・1 件）。出た URL はすべて配信側（Cloudflare）のパス /cdn-cgi/。アプリの項目の判定には使わない</code></li>
+<li><code>zap-passive</code>: <code>method=GET uri=https://example.test/cdn-cgi/l/email-protection edge=Cloudflare</code></li>
+<li><code>zap-passive</code>: <code>ZAP 10035 Strict-Transport-Security Header Not Set（low・4 件）。出た URL はすべて配信側（Cloudflare）のパス /cdn-cgi/。アプリの項目の判定には使わない</code></li>
+<li><code>zap-passive</code>: <code>method=GET uri=https://example.test/cdn-cgi/l/email-protection edge=Cloudflare</code></li>
+<li><code>zap-passive</code>: <code>method=GET uri=https://example.test/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js edge=Cloudflare</code></li>
+<li><code>zap-passive</code>: <code>method=GET uri=https://example.test/cdn-cgi/styles/cf.errors.css edge=Cloudflare</code></li>
+<li><code>zap-passive</code>: <code>ZAP 10021 X-Content-Type-Options Header Missing（low・2 件）。出た URL はすべて配信側（Cloudflare）のパス /cdn-cgi/。アプリの項目の判定には使わない</code></li>
+<li><code>zap-passive</code>: <code>method=GET uri=https://example.test/cdn-cgi/styles/cf.errors.css param=x-content-type-options edge=Cloudflare</code></li>
+<li><code>zap-passive</code>: <code>method=GET uri=https://example.test/cdn-cgi/styles/cf.errors.ie.css param=x-content-type-options edge=Cloudflare</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>補う基準: OWASP ZAP のアラート / 配信側（Cloudflare）の設定</dd><dt>出典</dt><dd><ul>
+<li>OWASP ZAP（ghcr.io/zaproxy/zaproxy:2.17.0）のアラート。ルールの説明は https://example.test/docs/alerts/ （OUTPUT/docs/zap.md）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h2>確認できなかった項目とその理由</h2><table><thead><tr><th>項目</th><th>状態</th><th>理由</th></tr></thead><tbody>
+<tr><td>SQL インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>クロスサイト・スクリプティング</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>CSRF（クロスサイト・リクエスト・フォージェリ）</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>OS コマンド・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>ディレクトリ・リスティング</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>メールヘッダ・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>パス名パラメータの未チェック／ディレクトリ・トラバーサル</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>意図しないリダイレクト</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>HTTP ヘッダ・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>認証</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>セッション管理の不備</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>認可制御の不備、欠落</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>クローラへの耐性</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>バッファオーバーフロー（本ツールでは検出しない。報告書では「確認できず」）</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: 能動的な確認（zap-full-scan）をしていない</td></tr>
+<tr><td>Cookie の Secure 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>確かめたページで Set-Cookie を受け取っていない<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+<tr><td>Cookie の HttpOnly 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>確かめたページで Set-Cookie を受け取っていない<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+<tr><td>Cookie の SameSite 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>確かめたページで Set-Cookie を受け取っていない<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+</tbody></table>
+<h2>使った道具と版</h2><ul>
+<li>wsc passive 0.1 passive</li>
+<li>ZAP 2.17.0 passive zap-baseline.py</li>
+<li>wsc normalize / wsc report</li></ul>
+</body></html>

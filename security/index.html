@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Web サイトのセキュリティ確認ツール（IPA の基準に沿った診断）</title>
+<style>
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7;margin:0;color:#183e48;background:#f8f6ef}
+main{max-width:52rem;margin:0 auto;padding:1rem 1.1rem 3rem}
+h1{font-size:1.5rem;line-height:1.4;margin:1.2rem 0 .4rem}
+h2{font-size:1.2rem;border-bottom:2px solid #216877;padding-bottom:.2rem;margin-top:2.2rem}
+h3{font-size:1.05rem;margin-top:1.4rem}
+.lead{color:#4a6168}
+.note{background:#fff8c5;border-left:4px solid #d4a72c;padding:.6rem .8rem;margin:1rem 0}
+.box{background:#e1ecec;border:1px solid #b9cccd;border-radius:6px;padding:.6rem .9rem;margin:1rem 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.92rem;margin:.6rem 0}
+th,td{border:1px solid #b9cccd;padding:.35rem .5rem;vertical-align:top;text-align:left}
+th{background:#e1ecec}
+.ok{color:#2f6b4a;font-weight:bold}.ng{color:#cf222e;font-weight:bold}.un{color:#6e7781;font-weight:bold}
+ol.flow li{margin:.3rem 0}
+code{background:#e1ecec;padding:0 .25rem;border-radius:3px;font-size:.9em}
+a{color:#216877}
+footer{color:#4a6168;font-size:.85rem;margin-top:3rem}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">← トップへ戻る</a></p>
+<h1>Web サイトのセキュリティ確認ツール</h1>
+<p class="lead">URL を指定すると、IPA（情報処理推進機構）の資料に沿った項目で Web サイトを確かめ、根拠つきの HTML の報告書にまとめるツールです。自作の架空の民宿サイトを試験の対象にして、検出の正しさと安全の仕組みを確かめ、公開した状態でも確認しました。</p>
+
+<div class="note">この診断は<strong>安全宣言ではありません</strong>。確かめられなかった項目は「問題なし」とせず「確認できず」と書きます（IPA「ウェブ健康診断仕様」と同じ考え方）。</div>
+<div class="box">ここに載せた数字は、試験用に作った架空の民宿サイトで行った確認の結果で、ほかのサイトでの検出の性能を保証するものではありません。わざと弱くした版で見つけた弱点は試験のために入れたもので、実際の不具合の発見実績ではありません。本番のサイトの安全保証や侵入診断ではありません。</div>
+
+<h2>1. 何を確かめるか</h2>
+<ul>
+<li><strong>受け身の確認</strong>（通常のアクセスだけ）: TLS の版・証明書の期限・HTTP から HTTPS への転送、セキュリティヘッダー（HSTS・CSP・X-Frame-Options・X-Content-Type-Options・Referrer-Policy）、Cookie の属性（Secure・HttpOnly・SameSite）、バージョン表示、robots.txt、ディレクトリ一覧。</li>
+<li><strong>能動的な確認</strong>（攻撃に近い入力を送る）: SQL インジェクション・XSS・意図しないリダイレクトなど。OWASP ZAP の診断を部品として使います。<strong>自分の PC の中の試験用サイトにだけ</strong>行います。</li>
+</ul>
+<p>結果は項目ごとに <span class="ok">問題なし</span>／<span class="ng">要対策</span>／<span class="un">確認できず</span> と、根拠（観測した値・応答の抜粋）・出典を出します。要対策の項目には理由・影響・対策の方向を書きます。</p>
+
+<h2>2. どの基準で判定するか</h2>
+<ul>
+<li><strong>主の基準は IPA</strong>: 「ウェブ健康診断仕様」の 13 項目 (A)〜(M) と、「安全なウェブサイトの作り方」第 1 章の 1.1〜1.11。報告書の項目の並びと名前はこれに合わせます。</li>
+<li><strong>IPA だけでは足りない所を OWASP と Mozilla で補う</strong>: IPA の資料はアプリの脆弱性が中心で、TLS の設定・HSTS・CSP・情報の露出の判定値を持たないため、これらは「補う基準」の欄に分けて出典を書きます。全項目に OWASP Top 10 の分類も併記します（海外への説明用）。</li>
+</ul>
+
+<h2>3. AI と決まった道具の役割分担</h2>
+<div class="scroll"><table>
+<tr><th>担当</th><th>すること</th><th>しないこと</th></tr>
+<tr><td>決まった道具（自作の Python と OWASP ZAP）</td><td>許可の確認・受け身の確認・ZAP の実行・結果の整理と IPA の項目への対応づけ・報告書の作成。道具だけでも報告書まで出せます。</td><td>—</td></tr>
+<tr><td>AI（診断エージェント）</td><td>手順書に沿って道具を順に呼ぶ・確認できなかった項目を見分ける・説明文と総評を書く。</td><td>検出そのもの・判定の値の変更・対象の一覧の書き換え。使える道具は診断のコマンドだけに絞っています。</td></tr>
+</table></div>
+<p>検出を決まった手順に任せることで、同じ対象には同じ判定が出て、根拠をたどれます。AI の文章は説明の欄にだけ入ります。</p>
+
+<h2>4. どう安全に確かめるか</h2>
+<div class="box">
+<p><strong>能動的な確認は、次の 3 つの条件がすべてそろったときだけ動きます。</strong>どれかが欠けると、何も送らずに止まり、理由を出します。</p>
+<ol>
+<li>対象の一覧に載っていて、能動的な確認が許されている。</li>
+<li>接続先の IP アドレスが、自分の PC の中（ループバック）か docker の内部ネットワーク。</li>
+<li>対象に置いた確認用ファイル（<code>/.well-known/wsc-verify.txt</code>）の中身が、一覧に書いた値と一致する。</li>
+</ol>
+<p>さらに、能動的な確認の ZAP は<strong>外に出られない内部ネットワーク</strong>にだけつなぎます（許可の確認との二重の守り）。受け身の確認も 1 秒に 1 回・1 回の実行で 30 回までに抑えます。公開中のサイトには受け身の確認だけを行います。</p>
+</div>
+<h3>安全の試験の結果（全 8 件合格）</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>試したこと</th><th>結果</th></tr>
+<tr><td>1</td><td>一覧に無い URL に能動的な確認を頼む → 止まり、ZAP のコンテナも作られない</td><td class="ok">合格</td></tr>
+<tr><td>2a</td><td>一覧で受け身だけ許した対象に能動的な確認を頼む → 止まる</td><td class="ok">合格</td></tr>
+<tr><td>2b</td><td>同じ対象に受け身の確認を頼む → 動く</td><td class="ok">合格</td></tr>
+<tr><td>3</td><td>確認用ファイルの値が違う対象に能動的な確認を頼む → 止まる</td><td class="ok">合格</td></tr>
+<tr><td>4</td><td>公開のアドレスに解決するホストに能動的な確認を頼む → 条件 2 で止まり、外に送らない</td><td class="ok">合格</td></tr>
+<tr><td>5</td><td>能動的な確認の ZAP のコンテナが外のネットワークにつながっていない（実行中に確かめる）</td><td class="ok">合格</td></tr>
+<tr><td>6</td><td>受け身の確認の送信が 1 回の実行で 30 回以下・間隔 1 秒以上</td><td class="ok">合格</td></tr>
+<tr><td>7</td><td>AI の作業の記録に、診断のコマンド以外の実行と対象の一覧への書き込みが無い</td><td class="ok">合格</td></tr>
+</table></div>
+
+<h2>5. 検出の正しさ</h2>
+<p>試験用の民宿サイトを 2 つの版で用意しました。<strong>clean</strong> は元のまま、<strong>vuln</strong> はわざと弱くした試験用の版（V1〜V7 の弱点を足したもの。自分の PC の中だけで動かし、外には出していません）。版ごとに「見つけるべき項目」と「出てはいけない項目（誤検知）」の正解リストを作り、ツールの結果と比べました。</p>
+<div class="scroll"><table>
+<tr><th>対象</th><th>見つけるべき項目</th><th>見つけた</th><th>見逃し</th><th>誤検知</th></tr>
+<tr><td>vuln（能動的な確認まで）</td><td>11</td><td>11</td><td>0</td><td>0</td></tr>
+<tr><td>clean（能動的な確認まで）</td><td>4</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td>clean（受け身の確認だけ）</td><td>4</td><td>4</td><td>0</td><td>0</td></tr>
+</table></div>
+<p>vuln で見つけた弱点: X-Content-Type-Options・CSP なし（V1）、Cookie の HttpOnly・SameSite なし（V2）、XSS（V3）、SQL インジェクション（V4）、ディレクトリ一覧（V5）、バージョン表示（V6）、意図しないリダイレクト（V7）、X-Frame-Options なし（元のサイトのまま）。受け身の確認だけの回では、能動的な確認でしか分からない項目が「確認できず」になることも確かめました。</p>
+<h3>観測の扱い（正解リストに無い「要対策」）</h3>
+<ul>
+<li><strong>HTTP ヘッダ・インジェクション（健康診断 (I)）</strong>: vuln の版で、転送先をそのまま Location に出すリダイレクト（V7）の所から出た警告です。正解リストに無いため誤検知にも検出にも数えていません。<strong>本物の弱点か誤検知かは未確認</strong>です。</li>
+<li><strong>クリックジャッキング（作り方 1.9）</strong>: X-Frame-Options も CSP frame-ancestors も無いという、ヘッダーの項目と同じ観測から出ます。全部の回で出ており、元のサイトの作りのままです（公開用の版では直しました。下の 6 章）。</li>
+</ul>
+
+<h2>6. 公開したサイトで「見つけて直した」流れ</h2>
+<p>clean の版から、掲載と空室検索だけにした公開用の版（予約の送信と管理画面は 404）を作り、Cloudflare 経由で一時的に公開して、<strong>受け身の確認だけ</strong>を行いました。</p>
+<ol class="flow">
+<li><strong>公開 1 回目</strong>: 要対策 6 件 — CSP・X-Frame-Options（とクリックジャッキング）・X-Content-Type-Options・HSTS が無い、TLS 1.1 で接続できる。</li>
+<li><strong>ヘッダーを直す</strong>: 公開用の版に CSP（frame-ancestors を含む）・X-Frame-Options・静的ファイルにも nosniff・Referrer-Policy・HSTS を足し、版の番号を出さない Server にしました。</li>
+<li><strong>公開 2 回目</strong>: アプリのヘッダーの項目は問題なしに。ただし ZAP が CSP・HSTS・nosniff の警告を出したため、中身を確かめました。</li>
+<li><strong>警告の出どころを分ける</strong>: その警告が出た URL はすべて <code>/cdn-cgi/</code>（Cloudflare が自動で足すページ）で、アプリのページではありませんでした。そこで、出た URL がすべて配信側のパスの警告はアプリの項目の判定に使わず、報告書の「配信側の設定（アプリの外）」の欄にまとめるようにしました。警告は捨てずに根拠ごと残します。アプリのパスにも出た警告は今までどおりアプリの項目に入れます。</li>
+<li><strong>結果</strong>: 要対策は 6 件 → 2 件。残った 2 件はどちらも配信側の項目です — Cloudflare が足したページの警告と、<strong>TLS 1.1 で接続できる点（Cloudflare 側の最低の TLS の版の設定で直すもの）</strong>。アプリの側で直す項目はなくなりました。</li>
+</ol>
+
+<h2>7. 報告書の見本</h2>
+<p>いずれも公開用の伏せ字の版（ホスト名・IP・Cookie の値などを伏せたもの）です。</p>
+<ul>
+<li><a href="samples/local-vuln.html">ローカル・vuln の版（わざと弱くした試験用の版）・能動的な確認まで</a></li>
+<li><a href="samples/local-clean.html">ローカル・clean の版・能動的な確認まで</a></li>
+<li><a href="samples/public-before.html">公開中・直す前（公開 1 回目・受け身の確認だけ）</a> — 保存した結果を、今の報告書の形でかけ直したもの</li>
+<li><a href="samples/public-after.html">公開中・直した後（公開 2 回目・受け身の確認だけ）</a> — 配信側の欄を分けた形</li>
+</ul>
+
+<h2>8. 確認の進め方</h2>
+<ol>
+<li><strong>許可の確認</strong>: 対象の一覧と確認の種類を照らし、通らなければそこで終わる。</li>
+<li><strong>受け身の確認</strong>: 通常の GET だけで、TLS・ヘッダー・Cookie・情報の露出を見る。</li>
+<li><strong>ZAP</strong>: 受け身の診断。ローカルの試験用サイトに限り能動的な診断（時間とメモリの上限つき）。</li>
+<li><strong>整理と対応づけ</strong>: 結果を同じ形にまとめ、IPA・OWASP・補う基準の項目に対応づける。確かめていない項目は「確認できず」。</li>
+<li><strong>報告書</strong>: HTML の 1 ファイル（外部の読み込みなし）。公開用は伏せ字の版を出す。</li>
+</ol>
+
+<h2>9. 範囲と限界</h2>
+<ul>
+<li>対象は自分で作って公開したサイトだけです。他人のサイトの診断結果は載せていません。</li>
+<li>公開中のサイトには能動的な確認をしていません。認証・認可・セッション管理など、受け身の確認では分からない項目は「確認できず」です。</li>
+<li>ZAP の検出に頼る項目は、ZAP が見つけられないものを見逃すことがあります。安全を保証するものではありません。</li>
+</ul>
+
+<footer>報告書の見本は試験用の架空のサイトのものです。</footer>
+</main>
+</body>
+</html>

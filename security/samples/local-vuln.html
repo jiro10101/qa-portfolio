@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web サイトのセキュリティ確認 報告書</title>
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;padding:1rem;
+line-height:1.6;color:#1a1a1a;background:#fff;max-width:960px;margin:auto}
+h1{font-size:1.4rem}h2{font-size:1.15rem;border-bottom:2px solid #ccc;margin-top:2rem}h3{font-size:1rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto}
+th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:#f2f2f2}
+.ng{color:#a40000;font-weight:bold}.ok{color:#1b5e20}.unknown{color:#5a4a00}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:.5rem .8rem}
+.verdict{font-size:1.2rem;font-weight:bold}pre,code{white-space:pre-wrap;word-break:break-all;font-size:.8rem}
+dl dt{font-weight:bold}dl dd{margin:0 0 .5rem 1rem}
+@media (max-width:600px){body{padding:.5rem}table{font-size:.8rem}}
+dd,td,li,p{overflow-wrap:anywhere}
+</style></head><body>
+<div style="background:#ffebe9;border:2px solid #cf222e;padding:.6rem .8rem;margin:.5rem 0;font-weight:bold">見本: これは<strong>わざと弱くした試験用の版</strong>（vuln）の報告書です。自分の PC の中だけで動かした架空のサイトで、外部には公開していません。</div>
+<h1>Web サイトのセキュリティ確認 報告書</h1>
+<table><tbody>
+<tr><th>対象</th><td>https://example.test/</td></tr>
+<tr><th>日時</th><td>2026-11-29T05:08:22+00:00</td></tr>
+<tr><th>確認の種類</th><td>能動（ZAP full-scan）と受け身</td></tr>
+<tr><th>総合判定</th><td class="verdict">要対策</td></tr>
+</tbody></table>
+<p>要対策の項目がある（健康診断仕様の考え方: 要対策が 1 つでもあれば要対策）</p>
+<p class="note">この診断は安全宣言ではない。道具が確かめた範囲で観測したことだけを書いている。「検出なし」「確認できず」は問題がないことを意味しない。</p>
+<h2>IPA の項目（ウェブ健康診断仕様 (A)〜(M)・安全なウェブサイトの作り方）</h2>
+<table><thead><tr><th>項目</th><th>判定</th><th>重さ</th><th>IPA</th><th>OWASP</th><th>確かめた道具</th></tr></thead><tbody>
+<tr><td>SQL インジェクション</td><td class="ng">要対策</td><td>高</td><td>健康診断(A) / 作り方1.1</td><td>A05:2025</td><td>zap-active</td></tr>
+<tr><td>クロスサイト・スクリプティング</td><td class="ng">要対策</td><td>高</td><td>健康診断(B) / 作り方1.5</td><td>A05:2025</td><td>zap-active</td></tr>
+<tr><td>CSRF（クロスサイト・リクエスト・フォージェリ）</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>-</td><td>健康診断(C) / 作り方1.6</td><td>A01:2025</td><td>zap-active</td></tr>
+<tr><td>OS コマンド・インジェクション</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>-</td><td>健康診断(D) / 作り方1.2</td><td>A05:2025</td><td>zap-active</td></tr>
+<tr><td>ディレクトリ・リスティング</td><td class="ng">要対策</td><td>中</td><td>健康診断(E)</td><td>A02:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>メールヘッダ・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(F) / 作り方1.8</td><td>A05:2025</td><td>-</td></tr>
+<tr><td>パス名パラメータの未チェック／ディレクトリ・トラバーサル</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>-</td><td>健康診断(G) / 作り方1.3</td><td>A01:2025</td><td>zap-active</td></tr>
+<tr><td>意図しないリダイレクト</td><td class="ng">要対策</td><td>高</td><td>健康診断(H)</td><td>A01:2025</td><td>zap-active</td></tr>
+<tr><td>HTTP ヘッダ・インジェクション</td><td class="ng">要対策</td><td>中</td><td>健康診断(I) / 作り方1.7</td><td>A05:2025</td><td>zap-active</td></tr>
+<tr><td>認証</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>-</td><td>健康診断(J)</td><td>A07:2025</td><td>zap-active</td></tr>
+<tr><td>セッション管理の不備</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>-</td><td>健康診断(K) / 作り方1.4</td><td>A07:2025</td><td>zap-active</td></tr>
+<tr><td>認可制御の不備、欠落</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(L) / 作り方1.11</td><td>A01:2025</td><td>-</td></tr>
+<tr><td>クローラへの耐性</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>健康診断(M)</td><td>A06:2025</td><td>-</td></tr>
+<tr><td>クリックジャッキング</td><td class="ng">要対策</td><td>中</td><td>作り方1.9</td><td>A02:2025</td><td>wsc passive</td></tr>
+<tr><td>バッファオーバーフロー（本ツールでは検出しない。報告書では「確認できず」）</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>作り方1.10</td><td>A05:2025</td><td>-</td></tr>
+<tr><td>X-Frame-Options / CSP frame-ancestors</td><td class="ng">要対策</td><td>中</td><td>作り方1.9</td><td>A02:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>Cookie の Secure 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>作り方1.4</td><td>A04:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>Cookie の HttpOnly 属性</td><td class="ng">要対策</td><td>低</td><td>作り方1.5（保険的対策）</td><td>A02:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>ディレクトリ一覧の表示（受け身の確認）</td><td class="ng">要対策</td><td>中</td><td>健康診断(E)</td><td>A02:2025</td><td>wsc passive</td></tr>
+</tbody></table>
+<h2>補う基準（OWASP・Mozilla）</h2>
+<table><thead><tr><th>項目</th><th>判定</th><th>重さ</th><th>IPA</th><th>OWASP</th><th>確かめた道具</th></tr></thead><tbody>
+<tr><td>TLS の版（TLS 1.2 未満を受け付けない）</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive</td></tr>
+<tr><td>サーバ証明書の有効期限（残り日数）</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive</td></tr>
+<tr><td>HTTP から HTTPS への転送</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive</td></tr>
+<tr><td>Strict-Transport-Security（HSTS）</td><td class="unknown not_checked">確認できず（未実施）</td><td>-</td><td>-</td><td>A04:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>Content-Security-Policy</td><td class="ng">要対策</td><td>中</td><td>-</td><td>A02:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>X-Content-Type-Options: nosniff</td><td class="ng">要対策</td><td>低</td><td>-</td><td>A02:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>Referrer-Policy</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive</td></tr>
+<tr><td>Cookie の SameSite 属性</td><td class="ng">要対策</td><td>低</td><td>-</td><td>A01:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>バージョン表示（Server・X-Powered-By など）</td><td class="ng">要対策</td><td>低</td><td>-</td><td>A02:2025</td><td>wsc passive, zap-active</td></tr>
+<tr><td>robots.txt の内容（参考情報）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>wsc passive</td></tr>
+<tr><td>その他（ZAP の警告のうち上の項目に対応しないもの）</td><td class="ok">要対策の検出なし（観測の範囲）</td><td>-</td><td>-</td><td>A02:2025</td><td>zap-active</td></tr>
+</tbody></table>
+<h2>要対策の項目の詳しい説明</h2>
+<h3>SQL インジェクション（高）</h3><dl>
+<dt>理由</dt><dd>入力の値が SQL 文の組み立てにそのまま使われ、SQL 文の意味を変えられるおそれがある。</dd>
+<dt>影響</dt><dd>データベースの情報の漏えい・書き換え・削除、認証の回避。</dd>
+<dt>対策の方向</dt><dd>SQL 文はプレースホルダ（バインド機構）で組み立てる。エラーの詳細を画面に出さない。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>zap-active</code>: <code>ZAP 40018 SQL Injection（high・1 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=%27 param=room_id attack=&#x27; evidence=HTTP/1.0 500 Internal Server Error</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA 安全なウェブサイトの作り方 1.1 / ウェブ健康診断仕様 (A)</dd><dt>出典</dt><dd><ul>
+<li>IPA「ウェブ健康診断仕様」（2012-12）</li>
+<li>IPA「安全なウェブサイトの作り方」改訂第7版 第4刷（2021-03-31）第1章</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>クロスサイト・スクリプティング（高）</h3><dl>
+<dt>理由</dt><dd>入力の値や外部の値が、エスケープされずに HTML や JavaScript として出力されている。</dd>
+<dt>影響</dt><dd>利用者のブラウザで任意のスクリプトが動き、Cookie の盗用・画面の改ざん・偽の入力欄による情報の詐取が起こりうる。</dd>
+<dt>対策の方向</dt><dd>出力する全ての値を文脈に合わせてエスケープする。DOM の操作では innerHTML などを避ける。保険的対策として CSP・Cookie の HttpOnly。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>zap-active</code>: <code>ZAP 40026 Cross Site Scripting (DOM Based)（high・1 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=%3Cscript%3Ealert(5397)%3C/script%3E&amp;room_id=R05 param=guests attack=&lt;script&gt;alert(5397)&lt;/script&gt;</code></li>
+<li><code>zap-active</code>: <code>ZAP 40012 Cross Site Scripting (Reflected)（high・1 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=%3C%2Fli%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cli%3E&amp;room_id=R05 param=guests attack=&lt;/li&gt;&lt;scrIpt&gt;alert(1);&lt;/scRipt&gt;&lt;li&gt; evidence=&lt;/li&gt;&lt;scrIpt&gt;alert(1);&lt;/scRipt&gt;&lt;li&gt;</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA 安全なウェブサイトの作り方 1.5 / ウェブ健康診断仕様 (B)</dd><dt>出典</dt><dd><ul>
+<li>IPA「ウェブ健康診断仕様」（2012-12）</li>
+<li>IPA「安全なウェブサイトの作り方」改訂第7版 第4刷（2021-03-31）第1章</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>ディレクトリ・リスティング（中）</h3><dl>
+<dt>理由</dt><dd>ディレクトリのファイルの一覧が表示される。</dd>
+<dt>影響</dt><dd>公開を意図しないファイル（設定・バックアップ等）の存在や中身を知られる。</dd>
+<dt>対策の方向</dt><dd>Web サーバでディレクトリの一覧表示を無効にする。公開ディレクトリに不要なファイルを置かない。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: /assets/ — HTTP 200、一覧の表示（「&lt;title&gt;Directory listing for /」）</code></li>
+<li><code>wsc passive</code>: <code>ok: /images/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /css/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /js/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /static/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /uploads/ — HTTP 404（一覧の表示なし）</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA ウェブ健康診断仕様 (E)</dd><dt>出典</dt><dd><ul>
+<li>IPA「ウェブ健康診断仕様」（2012-12）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>意図しないリダイレクト（高）</h3><dl>
+<dt>理由</dt><dd>入力の値で転送先の URL を任意に指定できる。</dd>
+<dt>影響</dt><dd>正規のサイトを経由して偽のサイトへ誘導され、フィッシングに悪用される。</dd>
+<dt>対策の方向</dt><dd>転送先は固定するか、許可する URL の一覧で照合する。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>zap-active</code>: <code>ZAP 20019 External Redirect（high・1 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/return/?next=https%3A%2F%2F4724064854697066653.owasp.org param=next attack=https://example.test evidence=https://example.test</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA ウェブ健康診断仕様 (H)</dd><dt>出典</dt><dd><ul>
+<li>IPA「ウェブ健康診断仕様」（2012-12）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>HTTP ヘッダ・インジェクション（中）</h3><dl>
+<dt>理由</dt><dd>入力の値が HTTP の応答ヘッダに改行を含んだまま出力されている。</dd>
+<dt>影響</dt><dd>任意の Cookie の発行や、応答の本文の差し替え（XSS と同様の被害）。</dd>
+<dt>対策の方向</dt><dd>ヘッダの出力はフレームワークの API を使い、改行を含む値を出力しない。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>zap-active</code>: <code>ZAP 40003 CRLF Injection（medium・1 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/return/?next=any%0D%0ASet-cookie%3A+Tamper%[伏せ字] param=next attack=any
+Set-cookie: Tamper=*** evidence=
+Set-cookie: Tamper=***</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA 安全なウェブサイトの作り方 1.7 / ウェブ健康診断仕様 (I)</dd><dt>出典</dt><dd><ul>
+<li>IPA「ウェブ健康診断仕様」（2012-12）</li>
+<li>IPA「安全なウェブサイトの作り方」改訂第7版 第4刷（2021-03-31）第1章</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>クリックジャッキング（中）</h3><dl>
+<dt>理由</dt><dd>ページを他のサイトの枠（iframe）の中に表示できる。</dd>
+<dt>影響</dt><dd>透明にした画面を重ねられ、利用者が意図しない操作（クリック）をさせられる。</dd>
+<dt>対策の方向</dt><dd>応答に X-Frame-Options（DENY / SAMEORIGIN）か CSP の frame-ancestors を付ける。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: / — X-Frame-Options も CSP frame-ancestors もなし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2 — X-Frame-Options も CSP frame-ancestors もなし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/guest/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=R01 — X-Frame-Options も CSP frame-ancestors もなし</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA 安全なウェブサイトの作り方 1.9</dd><dt>出典</dt><dd><ul>
+<li>IPA「安全なウェブサイトの作り方」改訂第7版 第4刷（2021-03-31）第1章</li>
+<li>OWASP Secure Headers Project Best Practices https://example.test/best-practices/ （版の表示なし。2026-11-29 確認）</li>
+<li>Mozilla Web Security Guidelines https://example.test/guidelines/web_security （版の履歴の最新 2024-03。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>Content-Security-Policy（中）</h3><dl>
+<dt>理由</dt><dd>Content-Security-Policy が無い。</dd>
+<dt>影響</dt><dd>XSS などが起きたときに被害を抑える保険が無い。</dd>
+<dt>対策の方向</dt><dd>読み込む元を絞った Content-Security-Policy を付ける（まず report-only で試す）。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: / — Content-Security-Policy なし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2 — Content-Security-Policy なし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/guest/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=R01 — Content-Security-Policy なし</code></li>
+<li><code>zap-active</code>: <code>ZAP 10038 Content Security Policy (CSP) Header Not Set（medium・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/robots.txt</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>補う基準: OWASP Secure Headers / Mozilla Web Security Guidelines</dd><dt>出典</dt><dd><ul>
+<li>OWASP Secure Headers Project Best Practices https://example.test/best-practices/ （版の表示なし。2026-11-29 確認）</li>
+<li>Mozilla Web Security Guidelines https://example.test/guidelines/web_security （版の履歴の最新 2024-03。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>X-Frame-Options / CSP frame-ancestors（中）</h3><dl>
+<dt>理由</dt><dd>X-Frame-Options も CSP の frame-ancestors も無い。</dd>
+<dt>影響</dt><dd>クリックジャッキング（IPA 作り方 1.9）を受ける。</dd>
+<dt>対策の方向</dt><dd>X-Frame-Options: DENY か CSP の frame-ancestors &#x27;none&#x27; を付ける。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: / — X-Frame-Options も CSP frame-ancestors もなし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2 — X-Frame-Options も CSP frame-ancestors もなし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/guest/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=R01 — X-Frame-Options も CSP frame-ancestors もなし</code></li>
+<li><code>zap-active</code>: <code>ZAP 10020 Missing Anti-clickjacking Header（medium・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/ param=x-frame-options</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/access/ param=x-frame-options</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/ param=x-frame-options</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA 安全なウェブサイトの作り方 1.9 / OWASP Secure Headers</dd><dt>出典</dt><dd><ul>
+<li>IPA「安全なウェブサイトの作り方」改訂第7版 第4刷（2021-03-31）第1章</li>
+<li>OWASP Secure Headers Project Best Practices https://example.test/best-practices/ （版の表示なし。2026-11-29 確認）</li>
+<li>Mozilla Web Security Guidelines https://example.test/guidelines/web_security （版の履歴の最新 2024-03。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>X-Content-Type-Options: nosniff（低）</h3><dl>
+<dt>理由</dt><dd>X-Content-Type-Options: nosniff が無い。</dd>
+<dt>影響</dt><dd>ブラウザが内容の種類を推測し、スクリプトとして解釈されるおそれがある。</dd>
+<dt>対策の方向</dt><dd>X-Content-Type-Options: nosniff を付ける。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: / — X-Content-Type-Options なし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/search/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2 — X-Content-Type-Options なし</code></li>
+<li><code>wsc passive</code>: <code>ng: /booking/guest/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=R01 — X-Content-Type-Options なし</code></li>
+<li><code>zap-active</code>: <code>ZAP 10021 X-Content-Type-Options Header Missing（low・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/ param=x-content-type-options</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/access/ param=x-content-type-options</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/ param=x-content-type-options</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>補う基準: OWASP Secure Headers / Mozilla Web Security Guidelines</dd><dt>出典</dt><dd><ul>
+<li>OWASP Secure Headers Project Best Practices https://example.test/best-practices/ （版の表示なし。2026-11-29 確認）</li>
+<li>Mozilla Web Security Guidelines https://example.test/guidelines/web_security （版の履歴の最新 2024-03。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>Cookie の HttpOnly 属性（低）</h3><dl>
+<dt>理由</dt><dd>Cookie に HttpOnly 属性が無い。</dd>
+<dt>影響</dt><dd>XSS が起きたときに、スクリプトから Cookie を盗まれる。</dd>
+<dt>対策の方向</dt><dd>セッションの Cookie に HttpOnly 属性を付ける。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: /booking/guest/: Set-Cookie: seaside_session=*** Path=/</code></li>
+<li><code>zap-active</code>: <code>ZAP 10010 Cookie No HttpOnly Flag（low・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/guest/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=R01 param=seaside_session evidence=Set-Cookie: seaside_session</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/staff/login/ param=seaside_session evidence=Set-Cookie: seaside_session</code></li>
+<li><code>zap-active</code>: <code>method=POST uri=https://example.test/booking/confirm/ param=seaside_session evidence=Set-Cookie: seaside_session</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA 安全なウェブサイトの作り方 1.5（保険的対策）</dd><dt>出典</dt><dd><ul>
+<li>IPA「安全なウェブサイトの作り方」改訂第7版 第4刷（2021-03-31）第1章</li>
+<li>Mozilla Web Security Guidelines https://example.test/guidelines/web_security （版の履歴の最新 2024-03。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>Cookie の SameSite 属性（低）</h3><dl>
+<dt>理由</dt><dd>Cookie に SameSite 属性が無い。</dd>
+<dt>影響</dt><dd>他のサイトからの要求に Cookie が付き、CSRF の被害を受けやすくなる。</dd>
+<dt>対策の方向</dt><dd>Cookie に SameSite=Lax か Strict を付ける。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: /booking/guest/: Set-Cookie: seaside_session=*** Path=/</code></li>
+<li><code>zap-active</code>: <code>ZAP 10054 Cookie without SameSite Attribute（low・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/guest/?checkin=2030-07-20&amp;checkout=2030-07-22&amp;guests=2&amp;room_id=R01 param=seaside_session evidence=Set-Cookie: seaside_session</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/staff/login/ param=seaside_session evidence=Set-Cookie: seaside_session</code></li>
+<li><code>zap-active</code>: <code>method=POST uri=https://example.test/booking/confirm/ param=seaside_session evidence=Set-Cookie: seaside_session</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>補う基準: Mozilla Web Security Guidelines（Cookies）</dd><dt>出典</dt><dd><ul>
+<li>Mozilla Web Security Guidelines https://example.test/guidelines/web_security （版の履歴の最新 2024-03。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>バージョン表示（Server・X-Powered-By など）（低）</h3><dl>
+<dt>理由</dt><dd>応答のヘッダにソフトウェアの名前と版が出ている。</dd>
+<dt>影響</dt><dd>既知の脆弱性を持つ版かどうかを攻撃者に知られる。</dd>
+<dt>対策の方向</dt><dd>Server・X-Powered-By などのヘッダから版を消す。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>Server: SeasideInn/1.4.2 Python/3.12.16</code></li>
+<li><code>wsc passive</code>: <code>X-Powered-By: SeasideInn/1.4.2 Python/3.12</code></li>
+<li><code>zap-active</code>: <code>ZAP 10037 Server Leaks Information via &quot;X-Powered-By&quot; HTTP Response Header Field(s)（low・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/ evidence=X-Powered-By: SeasideInn/1.4.2 Python/3.12</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/access/ evidence=X-Powered-By: SeasideInn/1.4.2 Python/3.12</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/robots.txt evidence=X-Powered-By: SeasideInn/1.4.2 Python/3.12</code></li>
+<li><code>zap-active</code>: <code>ZAP 10036 Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field（low・5 件）</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/ evidence=SeasideInn/1.4.2 Python/3.12.16</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/booking/search/ evidence=SeasideInn/1.4.2 Python/3.12.16</code></li>
+<li><code>zap-active</code>: <code>method=GET uri=https://example.test/robots.txt evidence=SeasideInn/1.4.2 Python/3.12.16</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>補う基準: OWASP Secure Headers</dd><dt>出典</dt><dd><ul>
+<li>OWASP Secure Headers Project Best Practices https://example.test/best-practices/ （版の表示なし。2026-11-29 確認）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h3>ディレクトリ一覧の表示（受け身の確認）（中）</h3><dl>
+<dt>理由</dt><dd>ディレクトリのファイルの一覧が表示される。</dd>
+<dt>影響</dt><dd>公開を意図しないファイルの存在や中身を知られる。</dd>
+<dt>対策の方向</dt><dd>Web サーバでディレクトリの一覧表示を無効にする。</dd>
+<dt>根拠</dt><dd><ul>
+<li><code>wsc passive</code>: <code>ng: /assets/ — HTTP 200、一覧の表示（「&lt;title&gt;Directory listing for /」）</code></li>
+<li><code>wsc passive</code>: <code>ok: /images/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /css/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /js/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /static/ — HTTP 404（一覧の表示なし）</code></li>
+<li><code>wsc passive</code>: <code>ok: /uploads/ — HTTP 404（一覧の表示なし）</code></li>
+</ul></dd>
+<dt>参照先</dt><dd>IPA ウェブ健康診断仕様 (E)</dd><dt>出典</dt><dd><ul>
+<li>IPA「ウェブ健康診断仕様」（2012-12）</li>
+<li>OWASP Top 10:2025 https://example.test/2025/ （2026-11-29 確認）</li>
+</ul></dd></dl>
+<h2>確認できなかった項目とその理由</h2><table><thead><tr><th>項目</th><th>状態</th><th>理由</th></tr></thead><tbody>
+<tr><td>CSRF（クロスサイト・リクエスト・フォージェリ）</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>確認できず: 能動的な確認（ZAP）で検出は無かったが、未検出は問題なしの保証ではない</td></tr>
+<tr><td>OS コマンド・インジェクション</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>確認できず: 能動的な確認（ZAP）で検出は無かったが、未検出は問題なしの保証ではない</td></tr>
+<tr><td>メールヘッダ・インジェクション</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: この項目に対応する ZAP のルールが無い（未実施）</td></tr>
+<tr><td>パス名パラメータの未チェック／ディレクトリ・トラバーサル</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>確認できず: 能動的な確認（ZAP）で検出は無かったが、未検出は問題なしの保証ではない</td></tr>
+<tr><td>認証</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>確認できず: 能動的な確認（ZAP）で検出は無かったが、未検出は問題なしの保証ではない</td></tr>
+<tr><td>セッション管理の不備</td><td class="unknown not_detected">検出なし（能動的な確認を実施。安全宣言ではない）</td><td>確認できず: 能動的な確認（ZAP）で検出は無かったが、未検出は問題なしの保証ではない</td></tr>
+<tr><td>認可制御の不備、欠落</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: この項目に対応する ZAP のルールが無い（未実施）</td></tr>
+<tr><td>クローラへの耐性</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: この項目に対応する ZAP のルールが無い（未実施）</td></tr>
+<tr><td>バッファオーバーフロー（本ツールでは検出しない。報告書では「確認できず」）</td><td class="unknown not_checked">確認できず（未実施）</td><td>確認できず: この項目に対応する ZAP のルールが無い（未実施）</td></tr>
+<tr><td>TLS の版（TLS 1.2 未満を受け付けない）</td><td class="unknown not_checked">確認できず（未実施）</td><td>HTTPS でない（http:// の URL）ため TLS を確かめられない<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+<tr><td>サーバ証明書の有効期限（残り日数）</td><td class="unknown not_checked">確認できず（未実施）</td><td>HTTPS でない（http:// の URL）ため TLS を確かめられない<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+<tr><td>HTTP から HTTPS への転送</td><td class="unknown not_checked">確認できず（未実施）</td><td>HTTPS でない（http:// の URL）。ループバックのローカルの対象のため HTTPS は確かめられない<br>https://example.test/ → HTTP 200（転送なし）<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+<tr><td>Strict-Transport-Security（HSTS）</td><td class="unknown not_checked">確認できず（未実施）</td><td>HTTPS でない（http:// の URL）ため HSTS を確かめられない<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+<tr><td>Cookie の Secure 属性</td><td class="unknown not_checked">確認できず（未実施）</td><td>HTTPS でない（http:// の URL）ため Secure を判定しない<br>/booking/guest/: Set-Cookie: seaside_session=*** Path=/<br>確認できず: 受け身の確認で判定できなかった（ZAP の警告が無いことは問題なしの根拠にしない）</td></tr>
+</tbody></table>
+<h2>使った道具と版</h2><ul>
+<li>wsc passive 0.1 passive</li>
+<li>ZAP 2.17.0 active zap-full-scan.py</li>
+<li>wsc normalize / wsc report</li></ul>
+</body></html>
